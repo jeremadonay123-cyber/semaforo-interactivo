@@ -1,0 +1,30 @@
+<main>
+  <h1>Semáforo interactivo</h1>
+  <p>Selecciona un color para cambiar el estado.</p>
+
+  <!-- ngSwitch muestra la luz que coincide con el estado seleccionado. -->
+  <div class="semaforo" [ngSwitch]="estado" role="img"
+       [attr.aria-label]="'Semáforo en estado ' + estado">
+    <div class="luz rojo">
+      <span *ngSwitchCase="'rojo'" class="encendida"></span>
+    </div>
+    <div class="luz amarillo">
+      <span *ngSwitchCase="'amarillo'" class="encendida"></span>
+    </div>
+    <div class="luz verde">
+      <span *ngSwitchCase="'verde'" class="encendida"></span>
+    </div>
+  </div>
+
+  <p class="estado" aria-live="polite">Estado actual: {{ estado }}</p>
+
+  <!-- Los clics llaman al método cambiarEstado() con el color elegido. -->
+  <div class="botones" role="group" aria-label="Cambiar luz del semáforo">
+    <button type="button" class="boton-rojo" (click)="cambiarEstado('rojo')"
+            [attr.aria-pressed]="estado === 'rojo'">Rojo</button>
+    <button type="button" class="boton-amarillo" (click)="cambiarEstado('amarillo')"
+            [attr.aria-pressed]="estado === 'amarillo'">Amarillo</button>
+    <button type="button" class="boton-verde" (click)="cambiarEstado('verde')"
+            [attr.aria-pressed]="estado === 'verde'">Verde</button>
+  </div>
+</main>
