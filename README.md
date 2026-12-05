@@ -2,6 +2,12 @@
 
 Proyecto en Angular y CSS que muestra un semáforo con luces roja, amarilla y verde. Tres botones permiten cambiar el estado mediante `ngSwitch` y `ngSwitchCase`. Solo una luz permanece encendida a la vez.
 
+## Abrir la página publicada
+
+[Ver el semáforo](https://jeremadonay123-cyber.github.io/semaforo-interactivo/).
+
+GitHub Actions compila y publica la página al subir cambios a `main`. El flujo está en `.github/workflows/deploy.yml`.
+
 ## Requisitos
 
 - Node.js 24 LTS, que incluye npm.
